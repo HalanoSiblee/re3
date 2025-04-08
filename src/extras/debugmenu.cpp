@@ -1015,7 +1015,8 @@ DebugMenuProcess(void)
 	// We only process some input here
 
 	CPad *pad = CPad::GetPad(0);
-	if(CTRLJUSTDOWN('M'))
+//	if(CTRLJUSTDOWN('M'))
+  if (KEYJUSTDOWN((RsKeyCodes)'`'))
 		menuOn = !menuOn;
 	if(!menuOn)
 		return;

@@ -103,7 +103,22 @@ void HealthCheat()
 			((CAutomobile*)FindPlayerVehicle())->Damage.SetEngineStatus(0);
 	}
 }
-
+void GodModeCheat()
+{
+	CHud::SetHelpMessage(TheText.Get("CHEAT3"), true);
+  FindPlayerPed()->bBulletProof = 1;
+  FindPlayerPed()->bFireProof = 1;
+  FindPlayerPed()->bExplosionProof = 1;
+  FindPlayerPed()->bCollisionProof = 1;
+  FindPlayerPed()->bMeleeProof = 1;
+    if (FindPlayerVehicle()){
+      FindPlayerVehicle()->bBulletProof = 1;
+      FindPlayerVehicle()->bFireProof= 1;
+      FindPlayerVehicle()->bExplosionProof = 1;
+      FindPlayerVehicle()->bCollisionProof = 1;
+      FindPlayerVehicle()->bMeleeProof= 1;
+    }
+}
 void TankCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
@@ -132,7 +147,34 @@ void TankCheat()
 		}
 	}
 }
+void InfernusCheat()
+{
+	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
+	CStreaming::RequestModel(MI_INFERNUS, 0);
+	CStreaming::LoadAllRequestedModels(false);
+	if (CStreaming::ms_aInfoForModel[MI_INFERNUS].m_loadState == STREAMSTATE_LOADED) {
+		CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
+		int32 node = ThePaths.FindNodeClosestToCoors(FindPlayerCoors(), PATH_CAR, 100.0f);
 
+		if (node < 0) return;
+
+#ifdef FIX_BUGS
+		CAutomobile* tank = new CAutomobile(MI_INFERNUS, RANDOM_VEHICLE);
+#else
+		CAutomobile *tank = new CAutomobile(MI_RHINO, MISSION_VEHICLE);
+#endif
+		if (tank != nil) {
+			CVector pos = ThePaths.m_pathNodes[node].GetPosition();
+			pos.z += 4.0f;
+			tank->SetPosition(pos);
+			tank->SetOrientation(0.0f, 0.0f, DEGTORAD(200.0f));
+
+			tank->SetStatus(STATUS_ABANDONED);
+			tank->m_nDoorLock = CARLOCK_UNLOCKED;
+			CWorld::Add(tank);
+		}
+	}
+}
 void BlowUpCarsCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
@@ -270,8 +312,10 @@ void OnlyRenderWheelsCheat()
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
 	CVehicle::bWheelsOnlyCheat = !CVehicle::bWheelsOnlyCheat;
 }
-
-
+void SavegameCheat()
+{
+		FrontEndMenuManager.m_bSaveMenuActive = true;
+}
 void ChittyChittyBangBangCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
@@ -910,22 +954,29 @@ void CPad::AddToPCCheatString(char c)
 	if ( !_CHEATCMP("NAMHCIRAEREWIFI") )
 		MoneyCheat();
 
-	// "GESUNDHEIT"
-	if ( !_CHEATCMP("TIEHDNUSEG") )
+	// "HEALME" full health
+	if ( !_CHEATCMP("EMLAEH") )
 		HealthCheat();
-
-	// "MOREPOLICEPLEASE"
-	if ( !_CHEATCMP("ESAELPECILOPEROM") )
+  // "IAMGOD" god mode
+  if ( !_CHEATCMP("DOGMAI") )
+    GodModeCheat();
+	// "MOREPOLICE"
+	if ( !_CHEATCMP("ECILOPEROM") )
 		WantedLevelUpCheat();
 
-	// "NOPOLICEPLEASE"
-	if ( !_CHEATCMP("ESAELPECILOPON") )
+	// "NOPOLICE"
+	if ( !_CHEATCMP("ECILOPON") )
 		WantedLevelDownCheat();
 
 	// "GIVEUSATANK"
 	if ( !_CHEATCMP("KNATASUEVIG") )
 		TankCheat();
-
+  // "INFERNUS" Halano added cheat
+if ( !_CHEATCMP("SUNREFNI") )
+  InfernusCheat();
+  // "SAVEGAME" halano added savegame "DANGER this function might break the game idk how to detect player in vehicle or definded"
+if ( !_CHEATCMP("EMAGEVAS") )
+    SavegameCheat();
 	// "BANGBANGBANG"
 	if ( !_CHEATCMP("GNABGNABGNAB") )
 		BlowUpCarsCheat();

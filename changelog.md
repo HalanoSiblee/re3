@@ -9,3 +9,8 @@
 
 # Hotkeys
 * change debug menu key from <CTRL + M> to ~
+
+## TO-DO
+* Add key for walking function
+* Port StarrySkies
+* Teleport

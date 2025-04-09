@@ -198,13 +198,19 @@ finished in December.
 Since then we have started reLCS, which is currently work in progress.
 
 
-## License
-
-We don't feel like we're in a position to give this code a license.\
-The code should only be used for educational, documentation and modding purposes.\
-We do not encourage piracy or commercial use.\
-Please keep derivate work open source and give proper credit.
-
 ## Tweaks
 
 [changelog](./changelog.md)
+
+## [Build On Linux](./build.md)
+
+## Invasion
+
+mad respect to [GTAmodding](https://github.com/GTAmodding/) for the afford
+thanks to ___halpz___ for the repo.
+github is not *trustworthy* platform to backups things 
+the original code and the tweaks are host on the northern servers N95 W12 port 22
+_7a205500ab7ab775fbea3cf579e2fcc9da56a06d_
+about ~~Take-Two Interactive~~ they're surrounded,
+you can use this fork for now, have a nice day
+![image](https://media1.tenor.com/m/XZNvSmpVmtMAAAAd/matrix-%D0%BC%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0.gif)

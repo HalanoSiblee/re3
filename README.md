@@ -206,11 +206,11 @@ Since then we have started reLCS, which is currently work in progress.
 
 ## Invasion
 
-mad respect to [GTAmodding](https://github.com/GTAmodding/) for the afford
-thanks to ___halpz___ for the repo.
-github is not *trustworthy* platform to backups things 
-the original code and the tweaks are host on the northern servers N95 W12 port 22
-_7a205500ab7ab775fbea3cf579e2fcc9da56a06d_
-about ~~Take-Two Interactive~~ they're surrounded,
-you can use this fork for now, have a nice day<br>
-<img src="https://media1.tenor.com/m/P4xVcUV6kyIAAAAC/keanu-reeves.gif" width="128">
+mad respect to [GTAmodding](https://github.com/GTAmodding/) for the afford\
+thanks to ___halpz___ for the repo.\
+github is not *trustworthy* platform to backups things \
+the original code and the tweaks are host on the northern servers N95 W12 port 22\
+_7a205500ab7ab775fbea3cf579e2fcc9da56a06d_\
+about ~~Take-Two Interactive~~ they're surrounded,\
+you can use this fork for now, have a nice day\
+<img src="https://media1.tenor.com/m/P4xVcUV6kyIAAAAC/keanu-reeves.gif" width="128">\

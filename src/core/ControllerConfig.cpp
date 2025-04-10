@@ -857,7 +857,10 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown_ThirdPersonOnl
 		state.RightShoulder2 = 255;
 	if (button == GetControllerKeyAssociatedWithAction(PED_SPRINT, type))
 		state.Cross = 255;
-	
+  //Halano 2
+		if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_OUT, type))
+      FindPlayerPed()->	m_fMoveSpeed = 0.5f;
+
 	if (CMenuManager::m_ControlMethod == CONTROL_CLASSIC)
 	{
 		if (button == GetControllerKeyAssociatedWithAction(PED_CYCLE_TARGET_LEFT, type))
@@ -891,7 +894,7 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown_FirstAndThirdP
 		else
 			state.DPadUp = 255;
 	}
-
+  //Halano Here FindPlayerPed()->	m_fMoveSpeed = 0.5f;
 	if (button == GetControllerKeyAssociatedWithAction(GO_BACK, type))
 	{
 		if (state.DPadUp || m_aSimCheckers[SIM_Y1][type])

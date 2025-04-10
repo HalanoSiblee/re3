@@ -7,10 +7,8 @@
 ||IAMGOD|immutable player & his vehicle|
 ||INFERNUS|spawn infernus|
 
-# Hotkeys
-* change debug menu key from <CTRL + M> to ~
-
 ## TO-DO
-* Add key for walking function
-* Port StarrySkies
-* Teleport
+[x] change debug menu key from <CTRL + M> to ~
+[x] walking by using the zoom-out key
+[] Port StarrySkies
+[] Teleport

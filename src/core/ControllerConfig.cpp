@@ -857,7 +857,8 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown_ThirdPersonOnl
 		state.RightShoulder2 = 255;
 	if (button == GetControllerKeyAssociatedWithAction(PED_SPRINT, type))
 		state.Cross = 255;
-  //Halano 2
+  //Halano here I simply gna use this function I really don't know if it the right one to be used like that or not I hope it don't cause overhead.
+  //as long as movespeed < 1.0 the game will automaticly set player animation to walk
 		if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_OUT, type))
       FindPlayerPed()->	m_fMoveSpeed = 0.5f;
 
@@ -894,7 +895,6 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown_FirstAndThirdP
 		else
 			state.DPadUp = 255;
 	}
-  //Halano Here FindPlayerPed()->	m_fMoveSpeed = 0.5f;
 	if (button == GetControllerKeyAssociatedWithAction(GO_BACK, type))
 	{
 		if (state.DPadUp || m_aSimCheckers[SIM_Y1][type])

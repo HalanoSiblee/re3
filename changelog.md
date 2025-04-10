@@ -8,7 +8,7 @@
 ||INFERNUS|spawn infernus|
 
 ## TO-DO
-[x] change debug menu key from <CTRL + M> to ~
-[x] walking by using the zoom-out key
-[] Port StarrySkies
-[] Teleport
+- [x] change debug menu key from <CTRL + M> to ~
+- [x] walking by using the zoom-out key
+- [] Port StarrySkies
+- [] Teleport

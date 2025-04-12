@@ -101,6 +101,8 @@ void HealthCheat()
 		FindPlayerVehicle()->m_fHealth = 1000.0f;
 		if (FindPlayerVehicle()->m_vehType == VEHICLE_TYPE_CAR)
 			((CAutomobile*)FindPlayerVehicle())->Damage.SetEngineStatus(0);
+			((CAutomobile*)FindPlayerVehicle())->Fix();
+    // Halano ^^^^ the fix function doesn't add health to the Vehicle.
 	}
 }
 void GodModeCheat()

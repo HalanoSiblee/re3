@@ -8,7 +8,8 @@
 ||INFERNUS|spawn infernus|
 
 ## TO-DO
-- [x] change debug menu key from <CTRL + M> to ~
-- [x] walking by using the zoom-out key
+- [x] Change debug menu key from <CTRL + M> to ~
+- [x] Walking by using the zoom-out key
+- [x] Disable flipped car logic (no more car bomb when it's upsidedown)
 - [ ] Port StarrySkies
 - [ ] Teleport

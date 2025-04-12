@@ -257,6 +257,8 @@ CPlayerInfo::Process(void)
 			}
 		}
 	}
+  //halano Here
+  /*
 	if (!(CTimer::GetFrameCounter() & 31)) {
 		CVehicle *veh = FindPlayerVehicle();
 		if (veh && m_pPed->bInVehicle && veh->GetUp().z < 0.0f
@@ -280,7 +282,7 @@ CPlayerInfo::Process(void)
 				car->m_pSetOnFireEntity = nil;
 			}
 		}
-	}
+	}*/
 	if (FindPlayerVehicle()) {
 		CVehicle *veh = FindPlayerVehicle();
 		veh->m_nZoneLevel = LEVEL_IGNORE;

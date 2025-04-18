@@ -257,7 +257,7 @@ CPlayerInfo::Process(void)
 			}
 		}
 	}
-  //halano Here
+  //halano Here player inside flipped vehicle disable burn
   /*
 	if (!(CTimer::GetFrameCounter() & 31)) {
 		CVehicle *veh = FindPlayerVehicle();

@@ -11,5 +11,6 @@
 - [x] Change debug menu key from <CTRL + M> to ~
 - [x] Walking by using the zoom-out key
 - [x] Disable flipped car logic (no more car bomb when it's upsidedown)
+- [x] Normal water cam
+- [x] Normal train cam
 - [ ] Port StarrySkies
-- [ ] Teleport

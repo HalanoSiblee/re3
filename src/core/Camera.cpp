@@ -833,7 +833,8 @@ CCamera::CamControl(void)
 					m_bInitialNodeFound = false;
 					m_bInitialNoNodeStaticsSet = false;
 				}
-				Process_Train_Camera_Control();
+        //halano disable train moving camera control
+				//Process_Train_Camera_Control();
 			}else{
 				if(((CVehicle*)pTargetEntity)->IsBoat())
 					boatTarget = true;
@@ -1012,11 +1013,12 @@ CCamera::CamControl(void)
 				}
 
 				WellBufferMe(CloseInCarHeightTarget, &Cams[ActiveCam].m_fCloseInCarHeightOffset, &Cams[ActiveCam].m_fCloseInCarHeightOffsetSpeed, 0.1f, 0.25f, false);
-
+        //Halano Here
 				// Fallen into water
+        /*
 				if(Cams[ActiveCam].IsTargetInWater(Cams[ActiveCam].Source) && !boatTarget &&
 				   !Cams[ActiveCam].CamTargetEntity->IsPed())
-					ReqMode = CCam::MODE_PLAYER_FALLEN_WATER;
+					ReqMode = CCam::MODE_PLAYER_FALLEN_WATER;*/
 			}
 		}
 
@@ -1236,11 +1238,11 @@ CCamera::CamControl(void)
 				}
 				m_bGarageFixedCamPositionSet = false;
 			}
-
+      //halano here
 			// Fallen into water
-			if(Cams[ActiveCam].IsTargetInWater(Cams[ActiveCam].Source) &&
+			/*if(Cams[ActiveCam].IsTargetInWater(Cams[ActiveCam].Source) &&
 			   Cams[ActiveCam].CamTargetEntity->IsPed())
-				ReqMode = CCam::MODE_PLAYER_FALLEN_WATER;
+				ReqMode = CCam::MODE_PLAYER_FALLEN_WATER;*/
 
 			// Set top down
 			if(PedZoomIndicator == CAM_ZOOM_TOPDOWN &&

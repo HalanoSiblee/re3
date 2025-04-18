@@ -3240,7 +3240,7 @@ CAutomobile::VehicleDamage(float impulse, uint16 damagedPiece)
 		return;
 
 	// damage flipped over car
-  // Halano here cancel CPed empty veh exlode
+  // Halano here cancel CPed empty veh explosion
   /*
 	if(GetUp().z < 0.0f && this != FindPlayerVehicle()){
 		if(bNotDamagedUpsideDown || GetStatus() == STATUS_PLAYER_REMOTE || bIsInWater)

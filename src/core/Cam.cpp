@@ -1507,8 +1507,8 @@ CCam::Process_FollowPedWithMouse(const CVector &CameraTarget, float TargetOrient
 		CPad::GetPad(0)->ClearMouseHistory();
 		ResetStatics = false;
 	}
-
-	bool OnTrain = FindPlayerVehicle() && FindPlayerVehicle()->IsTrain();
+//halano train >> debloat bool
+//	bool OnTrain = FindPlayerVehicle() && FindPlayerVehicle()->IsTrain();
 
 	// Look around
 	bool UseMouse = false;
@@ -1574,8 +1574,9 @@ CCam::Process_FollowPedWithMouse(const CVector &CameraTarget, float TargetOrient
 		Beta = TheCamera.m_PedOrientForBehindOrInFront;
 	if(TheCamera.m_bCamDirectlyInFront)
 		Beta = TheCamera.m_PedOrientForBehindOrInFront + PI;
-	if(OnTrain)
-		Beta = TargetOrientation;
+// Halano here canceling train camera
+/*	if(OnTrain)
+		Beta = TargetOrientation;*/
 
 	Front.x = Cos(Alpha) * Cos(Beta);
 	Front.y = Cos(Alpha) * Sin(Beta);

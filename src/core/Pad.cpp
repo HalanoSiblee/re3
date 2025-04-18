@@ -107,7 +107,7 @@ void HealthCheat()
 }
 void GodModeCheat()
 {
-	CHud::SetHelpMessage(TheText.Get("CHEAT3"), true);
+	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
   FindPlayerPed()->bBulletProof = 1;
   FindPlayerPed()->bFireProof = 1;
   FindPlayerPed()->bExplosionProof = 1;

@@ -13,7 +13,6 @@
 #include "Timecycle.h"
 #include "Renderer.h"
 #include "Clouds.h"
-
 #define SMALLSTRIPHEIGHT 4.0f
 #define HORIZSTRIPHEIGHT 48.0f
 
@@ -78,10 +77,19 @@ CClouds::Update(void)
 	IndividualRotation += (CWeather::Wind*CTimer::GetTimeStep() + 0.3f) * 60.0f;
 #endif
 }
+//halano here more coords for stars I'ved array seed generator for this one
+//left and right -180 to 180
+float StarCoorsX[60] = {
+  -102.69, 36.02, -110.67, -141.66, 29.87, -359.82, 160.97, -121.56, 28.79, 248.72, -250.95, 205.53, 346.18, 230.62, -180.62, 322.76, -144.18, -309.09, -124.02, 96.86, 254.81, -108.53, -268.12, -73.01, -177.36, -49.22, -89.14, 7.68, 183.26, 188.52, 16.16, 142.26, 349.95, 290.86, 265.88, 20.94, 301.32, 346.24, 61.46, 297.51, -155.06, -281.61, -217.98, 148.88, -122.93, 91.26, -28.08, -239.07, -260.84, 264.14, 295.95, 76.17, -272.70, 35.94, 309.48, 349.22, 280.93, -334.23, 309.51, 199.96
+};
+// this is Up and down let's start from 10 to 90
+float StarCoorsY[60] = {
+  69.44, 25.71, 18.70, 51.76, 45.78, 21.63, 84.87, 57.51, 73.07, 18.66, 74.08, 63.97, 21.11, 65.89, 23.25, 54.05, 84.08, 88.53, 11.71, 25.18, 29.41, 18.64, 60.89, 36.02, 50.54, 66.43, 20.09, 23.98, 37.26, 43.17, 28.86, 21.68, 58.68, 77.85, 52.44, 26.81, 72.44, 57.25, 51.77, 71.13, 46.44, 26.38, 77.03, 71.86, 25.22, 53.11, 60.18, 83.85, 73.39, 61.95, 75.73, 28.85, 59.35, 81.99, 60.50, 56.84, 29.50, 81.87, 50.43, 25.92
 
-float StarCoorsX[9] = { 0.0f, 0.05f, 0.12f, 0.5f, 0.8f, 0.6f, 0.27f, 0.55f, 0.75f };
-float StarCoorsY[9] = { 0.0f, 0.45f, 0.9f, 1.0f, 0.85f, 0.52f, 0.48f, 0.35f, 0.2f };
-float StarSizes[9] = { 1.0f, 1.4f, 0.9f, 1.0f, 0.6f, 1.5f, 1.3f, 1.0f, 0.8f };
+};
+float StarSizes[60] = {
+  0.48, 0.13, 0.11, 0.58, 0.28, 0.84, 0.95, 0.14, 0.72, 0.76, 0.31, 0.64, 0.34, 0.39, 0.35, 0.44, 0.82, 0.19, 0.44, 0.99, 0.79, 0.44, 0.19, 0.46, 0.71, 0.38, 0.51, 0.54, 0.17, 0.44, 0.97, 0.94, 0.54, 0.96, 0.66, 0.65, 0.84, 0.81, 0.99, 0.49, 0.27, 0.59, 0.31, 0.97, 0.83, 0.73, 0.11, 0.33, 0.43, 0.40, 0.97, 0.34, 0.53, 0.21, 0.87, 0.80, 0.28, 0.91, 0.33, 1.50
+};
 
 float LowCloudsX[12] = { 1.0f, 0.7f, 0.0f, -0.7f, -1.0f, -0.7f, 0.0f, 0.7f, 0.8f, -0.8f, 0.4f, -0.4f };
 float LowCloudsY[12] = { 0.0f, -0.7f, -1.0f, -0.7f, 0.0f, 0.7f, 1.0f, 0.7f, 0.4f, 0.4f, -0.8f, -0.8f };
@@ -172,17 +180,18 @@ CClouds::Render(void)
 	if(starintens != 0){
 		float coverage = Max(CWeather::Foggyness, CWeather::CloudCoverage);
 		int brightness = (1.0f - coverage) * starintens;
-
+    //halano here just more beauity stars no R sign >.<
 		// R
 		RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCoronaTexture[0]));
-		for(i = 0; i < 11; i++){
+		for(i = 0; i < 60; i++){
 			RwV3d pos = { 100.0f, 0.0f, 10.0f };
 			if(i >= 9) pos.x = -pos.x;
 			RwV3dAdd(&worldpos, &campos, &pos);
-			worldpos.y -= 90.0f*StarCoorsX[i%9];
-			worldpos.z += 80.0f*StarCoorsY[i%9];
+      //worldpos.y -= 90.0f*StarCoorsX[i%30];worldpos.z += 80.0f*StarCoorsY[i%30];
+      // Halano here defaulting floats without multiple by 90.0
+      worldpos.y -= StarCoorsX[i%60];worldpos.z += StarCoorsY[i%60];
 			if(CSprite::CalcScreenCoors(worldpos, &screenpos, &szx, &szy, false)){
-				float sz = 0.8f*StarSizes[i%9];
+				float sz = 0.8f*StarSizes[i%60];
 				CSprite::RenderBufferedOneXLUSprite(screenpos.x, screenpos.y, screenpos.z,
 					szx*sz, szy*sz, brightness, brightness, brightness, 255, 1.0f/screenpos.z, 255);
 			}

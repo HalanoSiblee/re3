@@ -96,7 +96,8 @@ void WeaponCheat()
 void HealthCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT3"), true);
-	FindPlayerPed()->m_fHealth = 100.0f;
+	FindPlayerPed()->m_fHealth = 125.0f;
+  FindPlayerPed()->m_fArmour = 150.0f;
 	if (FindPlayerVehicle()) {
 		FindPlayerVehicle()->m_fHealth = 1000.0f;
 		if (FindPlayerVehicle()->m_vehType == VEHICLE_TYPE_CAR)
@@ -105,6 +106,7 @@ void HealthCheat()
     // Halano ^^^^ the fix function doesn't add health to the Vehicle.
 	}
 }
+// halano godmod added
 void GodModeCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
@@ -120,6 +122,9 @@ void GodModeCheat()
       FindPlayerVehicle()->bCollisionProof = 1;
       FindPlayerVehicle()->bMeleeProof= 1;
     }
+    if(CWorld::Players[CWorld::PlayerInFocus].m_bFastReload == false)
+      CWorld::Players[CWorld::PlayerInFocus].m_bFastReload = true;
+    //    	CHud::SetHelpMessage(TheText.Get("WELCOME"), true); a debug that proves it works
 }
 void TankCheat()
 {
@@ -149,6 +154,7 @@ void TankCheat()
 		}
 	}
 }
+// halano adding infernus cheat
 void InfernusCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
@@ -170,6 +176,7 @@ void InfernusCheat()
 			pos.z += 4.0f;
 			tank->SetPosition(pos);
 			tank->SetOrientation(0.0f, 0.0f, DEGTORAD(200.0f));
+      tank->m_currentColour1 = 1;tank->m_currentColour2 = 0;
 
 			tank->SetStatus(STATUS_ABANDONED);
 			tank->m_nDoorLock = CARLOCK_UNLOCKED;
@@ -260,13 +267,11 @@ void MoneyCheat()
 	CWorld::Players[CWorld::PlayerInFocus].m_nMoney += 250000;
 	CHud::SetHelpMessage(TheText.Get("CHEAT6"), true);
 }
-
 void ArmourCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT4"), true);
 	FindPlayerPed()->m_fArmour = 100.0f;
 }
-
 void WantedLevelUpCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT5"), true);
@@ -278,7 +283,12 @@ void WantedLevelDownCheat()
 	CHud::SetHelpMessage(TheText.Get("CHEAT5"), true);
 	FindPlayerPed()->SetWantedLevel(0);
 }
-
+// ( HS ) Lawyer cheat disable cops
+void LawyerCheat()
+{
+	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
+  CWanted::SetMaximumWantedLevel(0);
+}
 void SunnyWeatherCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT7"), true);
@@ -314,9 +324,11 @@ void OnlyRenderWheelsCheat()
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
 	CVehicle::bWheelsOnlyCheat = !CVehicle::bWheelsOnlyCheat;
 }
+//halano here adding save game function 
 void SavegameCheat()
 {
-		FrontEndMenuManager.m_bSaveMenuActive = true;
+   if (!FindPlayerPed()->bInVehicle || FindPlayerPed()->IsPedInControl())
+		  FrontEndMenuManager.m_bSaveMenuActive = true;
 }
 void ChittyChittyBangBangCheat()
 {
@@ -829,8 +841,8 @@ void CPad::AddToCheatString(char c)
 		MoneyCheat();
 
 	// "4412LDRULDRU"	-	R2 R2 L1 L2 LEFT DOWN RIGHT UP LEFT DOWN RIGHT UP
-	else if ( !_CHEATCMP("URDLURDL2144") )
-		ArmourCheat();
+/*	else if ( !_CHEATCMP("URDLURDL2144") )
+		ArmourCheat();*/
 
 	// "4413LDRULDRU"	-	R2 R2 L1 R1 LEFT DOWN RIGHT UP LEFT DOWN RIGHT UP
 	else if ( !_CHEATCMP("URDLURDL3144") )
@@ -969,7 +981,9 @@ void CPad::AddToPCCheatString(char c)
 	// "NOPOLICE"
 	if ( !_CHEATCMP("ECILOPON") )
 		WantedLevelDownCheat();
-
+  // "LAWYER"
+  if ( !_CHEATCMP("REYWAL") )
+    LawyerCheat();
 	// "GIVEUSATANK"
 	if ( !_CHEATCMP("KNATASUEVIG") )
 		TankCheat();
@@ -983,8 +997,8 @@ if ( !_CHEATCMP("EMAGEVAS") )
 	if ( !_CHEATCMP("GNABGNABGNAB") )
 		BlowUpCarsCheat();
 
-	// "ILIKEDRESSINGUP"
-	if ( !_CHEATCMP("PUGNISSERDEKILI") )
+	// "ILIKEDRESSINGUP" "CHANGEME"
+	if ( !_CHEATCMP("EMEGNAHC") )
 		ChangePlayerCheat();
 
 	// "ITSALLGOINGMAAAD"
@@ -1006,7 +1020,7 @@ if ( !_CHEATCMP("EMAGEVAS") )
 	// "BOOOOORING"
 	if ( !_CHEATCMP("GNIROOOOOB") )
 		SlowTimeCheat();
-
+/*
 #if GTA_VERSION < GTA3_PC_11
 	// "TURTOISE"
 	if ( !_CHEATCMP("ESIOTRUT") )
@@ -1016,7 +1030,7 @@ if ( !_CHEATCMP("EMAGEVAS") )
 	if ( !_CHEATCMP("ESIOTROT") )
 		ArmourCheat();
 #endif
-
+*/
 	// "SKINCANCERFORME"
 	if ( !_CHEATCMP("EMROFRECNACNIKS") )
 		SunnyWeatherCheat();

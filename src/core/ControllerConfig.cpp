@@ -859,9 +859,10 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown_ThirdPersonOnl
 		state.Cross = 255;
   //Halano here I simply gna use this function I really don't know if it the right one to be used like that or not I hope it don't cause overhead.
   //as long as movespeed < 1.0 the game will automaticly set player animation to walk
-		if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_OUT, type))
-      FindPlayerPed()->	m_fMoveSpeed = 0.5f;
-
+	if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_OUT, type))
+      	FindPlayerPed()->	m_fMoveSpeed = 0.5f;
+	/*if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_IN, type))
+          	FindPlayerPed(OBJECTIVE_ENTER_CAR_AS_PASSENGER, );*/
 	if (CMenuManager::m_ControlMethod == CONTROL_CLASSIC)
 	{
 		if (button == GetControllerKeyAssociatedWithAction(PED_CYCLE_TARGET_LEFT, type))

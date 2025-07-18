@@ -201,10 +201,11 @@ CAutomobile::CAutomobile(int32 id, uint8 CreatedBy)
 		RpAtomicSetFlags((RpAtomic*)GetFirstObject(m_aCarNodes[CAR_WHEEL_RF]), 0);
 		RpAtomicSetFlags((RpAtomic*)GetFirstObject(m_aCarNodes[CAR_WHEEL_LB]), 0);
 		RpAtomicSetFlags((RpAtomic*)GetFirstObject(m_aCarNodes[CAR_WHEEL_RB]), 0);
-	}else if(GetModelIndex() == MI_RHINO){
+    //halano here,make the rhino tank less retarded
+	}/*else if(GetModelIndex() == MI_RHINO){
 		bExplosionProof = true;
 		bBulletProof = true;
-	}
+	}*/
 }
 
 
@@ -494,7 +495,8 @@ CAutomobile::ProcessControl(void)
 		break;
 	case MI_RHINO:
 		TankControl();
-		BlowUpCarsInPath();
+    //halano here make rhino less retarded
+//		BlowUpCarsInPath();
 		break;
 	case MI_YARDIE:
 	// beta also had esperanto here it seems

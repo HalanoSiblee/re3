@@ -6,6 +6,7 @@
 |MOREPOLICEPLEASE|MOREPOLICE|add 2 wanted level|
 ||IAMGOD|immutable player & his vehicle|
 ||INFERNUS|spawn infernus|
+||LAWYER|set max wanted to zero|
 
 ## TO-DO
 - [x] Change debug menu key from <CTRL + M> to ~
@@ -13,4 +14,5 @@
 - [x] Disable flipped car logic (no more car bomb when it's upsidedown)
 - [x] Normal water cam
 - [x] Normal train cam
+- [x] Nerf Rhino tank
 - [ ] Port StarrySkies

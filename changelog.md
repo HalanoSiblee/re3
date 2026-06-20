@@ -15,4 +15,5 @@
 - [x] Normal water cam
 - [x] Normal train cam
 - [x] Nerf Rhino tank
+- [x] Fix Dodo flying
 - [ ] Port StarrySkies

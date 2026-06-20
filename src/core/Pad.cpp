@@ -115,6 +115,7 @@ void GodModeCheat()
   FindPlayerPed()->bExplosionProof = 1;
   FindPlayerPed()->bCollisionProof = 1;
   FindPlayerPed()->bMeleeProof = 1;
+  FindPlayerPed()->bOnlyDamagedByPlayer = 1;
     if (FindPlayerVehicle()){
       FindPlayerVehicle()->bBulletProof = 1;
       FindPlayerVehicle()->bFireProof= 1;
@@ -176,10 +177,14 @@ void InfernusCheat()
 			pos.z += 4.0f;
 			tank->SetPosition(pos);
 			tank->SetOrientation(0.0f, 0.0f, DEGTORAD(200.0f));
-      tank->m_currentColour1 = 1;tank->m_currentColour2 = 0;
-
+			tank->m_currentColour1 = CGeneral::GetRandomNumberInRange(0,2);tank->m_currentColour2 = 0;
 			tank->SetStatus(STATUS_ABANDONED);
 			tank->m_nDoorLock = CARLOCK_UNLOCKED;
+			tank->bBulletProof = 1;
+			tank->bFireProof= 1;
+			tank->bCollisionProof = 1;
+			tank->bExplosionProof = 1;
+			tank->bMeleeProof= 1;
 			CWorld::Add(tank);
 		}
 	}
@@ -287,7 +292,8 @@ void WantedLevelDownCheat()
 void LawyerCheat()
 {
 	CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
-  CWanted::SetMaximumWantedLevel(0);
+	FindPlayerPed()->SetWantedLevel(0);
+	CWanted::SetMaximumWantedLevel(0);
 }
 void SunnyWeatherCheat()
 {
@@ -979,13 +985,13 @@ void CPad::AddToPCCheatString(char c)
 		WantedLevelUpCheat();
 
 	// "NOPOLICE"
-	if ( !_CHEATCMP("ECILOPON") )
+if ( !_CHEATCMP("ECILOPON") )
 		WantedLevelDownCheat();
   // "LAWYER"
-  if ( !_CHEATCMP("REYWAL") )
+if ( !_CHEATCMP("REYWAL") )
     LawyerCheat();
 	// "GIVEUSATANK"
-	if ( !_CHEATCMP("KNATASUEVIG") )
+ if ( !_CHEATCMP("KNATASUEVIG") )
 		TankCheat();
   // "INFERNUS" Halano added cheat
 if ( !_CHEATCMP("SUNREFNI") )

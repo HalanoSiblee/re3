@@ -744,6 +744,9 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown_Driving(int32 
 		state.RightShoulder1 = 255;
 	if (button == GetControllerKeyAssociatedWithAction(VEHICLE_ACCELERATE, type))
 		state.Cross = 255;
+  //halano vehicle low speed test
+	if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_OUT, type))
+     FindPlayerVehicle()->m_fGasPedal = 0.5;
 	if (button == GetControllerKeyAssociatedWithAction(VEHICLE_CHANGE_RADIO_STATION, type))
 		state.LeftShoulder1 = 255;
 	if (button == GetControllerKeyAssociatedWithAction(VEHICLE_BRAKE, type))
@@ -857,10 +860,10 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonDown_ThirdPersonOnl
 		state.RightShoulder2 = 255;
 	if (button == GetControllerKeyAssociatedWithAction(PED_SPRINT, type))
 		state.Cross = 255;
-  //Halano here I simply gna use this function I really don't know if it the right one to be used like that or not I hope it don't cause overhead.
+  //Halano here I simply gna use this function I really don't know if it the right one to be used like that or not I hope it don't cause overhead. [[ :740 ]]
   //as long as movespeed < 1.0 the game will automaticly set player animation to walk
 	if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_OUT, type))
-      	FindPlayerPed()->	m_fMoveSpeed = 0.5f;
+      FindPlayerPed()->m_fMoveSpeed = 0.5f;
 	/*if (button == GetControllerKeyAssociatedWithAction(PED_SNIPER_ZOOM_IN, type))
           	FindPlayerPed(OBJECTIVE_ENTER_CAR_AS_PASSENGER, );*/
 	if (CMenuManager::m_ControlMethod == CONTROL_CLASSIC)

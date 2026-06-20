@@ -1023,11 +1023,11 @@ CAutomobile::ProcessControl(void)
 		}
 
 		// Flying
-
+	// Halano here editing fly by fake all car fly cheat
 		if(GetStatus() != STATUS_PLAYER && GetStatus() != STATUS_PLAYER_REMOTE && GetStatus() != STATUS_PHYSICS){
 			if(GetModelIndex() == MI_MIAMI_RCRAIDER || GetModelIndex() == MI_MIAMI_SPARROW)
 				m_aWheelSpeed[0] = Max(m_aWheelSpeed[0]-0.0005f, 0.0f);
-		}else if((GetModelIndex() == MI_DODO || CVehicle::bAllDodosCheat) &&
+		/*}else if((GetModelIndex() == MI_DODO || CVehicle::bAllDodosCheat) &&
 		         m_vecMoveSpeed.Magnitude() > 0.0f && CTimer::GetTimeStep() > 0.0f){
 #ifdef ALT_DODO_CHEAT
 			if (bAltDodoCheat)
@@ -1035,7 +1035,13 @@ CAutomobile::ProcessControl(void)
 			else
 #endif
 				FlyingControl(FLIGHT_MODEL_DODO);
-		}else if(GetModelIndex() == MI_MIAMI_RCBARON){
+		}*/
+		}else if((GetModelIndex() == MI_DODO || CVehicle::bAllDodosCheat) &&
+         m_vecMoveSpeed.Magnitude() > 0.0f && CTimer::GetTimeStep() > 0.0f){
+// Force the Dodo to use Vice City's perfect Seaplane flight model
+            FlyingControl(FLIGHT_MODEL_SEAPLANE); 
+        }
+		else if(GetModelIndex() == MI_MIAMI_RCBARON){
 			FlyingControl(FLIGHT_MODEL_RCPLANE);
 		}else if(GetModelIndex() == MI_MIAMI_RCRAIDER || GetModelIndex() == MI_MIAMI_SPARROW || bAllCarCheat){
 #ifdef ALLCARSHELI_CHEAT
@@ -1053,7 +1059,7 @@ CAutomobile::ProcessControl(void)
 			}
 		}
 	}
-
+// --- dodo end here
 
 
 	// Process car on fire

@@ -8,6 +8,7 @@
 ||INFERNUS|spawn infernus|
 ||LAWYER|set max wanted to zero & freeze it|
 ||GUNNER|freeze ammo|
+||LOVEME|remove gang threat|
 
 ## TO-DO
 - [x] Change debug menu key from <CTRL + M> to ~

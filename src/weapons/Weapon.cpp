@@ -72,6 +72,8 @@ Find3rdPersonCamTargetVectorFromCachedVectors(float dist, CVector pos, CVector& 
 	}
 }
 #endif
+// Halano
+extern bool bFreezeAmmoCheat;
 
 CWeaponInfo *
 CWeapon::GetInfo()
@@ -109,7 +111,7 @@ CWeapon::UpdateWeapons(void)
 	CProjectileInfo::Update();
 	CBulletInfo::Update();
 }
-
+//halano test infit clip
 void
 CWeapon::Initialise(eWeaponType type, int32 ammo)
 {
@@ -288,8 +290,9 @@ CWeapon::Fire(CEntity *shooter, CVector *fireSource)
 
 				DMAudio.PlayOneShot(shooterPed->m_audioEntityId, SOUND_WEAPON_SHOT_FIRED, 0.0f);
 			}
-
-			if (m_nAmmoInClip > 0) m_nAmmoInClip--;
+				//halanomothhack here
+			//if (m_nAmmoInClip > 0) m_nAmmoInClip--;
+			if (m_nAmmoInClip > 0 && !bFreezeAmmoCheat) m_nAmmoInClip--;
 			if (m_nAmmoTotal > 0 && (m_nAmmoTotal < 25000 || isPlayer)) m_nAmmoTotal--;
 
 			if (m_eWeaponState == WEAPONSTATE_READY && m_eWeaponType == WEAPONTYPE_FLAMETHROWER)

@@ -59,6 +59,8 @@ bool CPad::bInvertLook4Pad;
 unsigned char act_direct[6];
 unsigned char act_align[6];
 #endif
+//halano
+bool bFreezeAmmoCheat = false;
 
 CKeyboardState CPad::OldKeyState;
 CKeyboardState CPad::NewKeyState;
@@ -983,7 +985,17 @@ void CPad::AddToPCCheatString(char c)
 	// "MOREPOLICE"
 	if ( !_CHEATCMP("ECILOPEROM") )
 		WantedLevelUpCheat();
-
+// gang threat LOVEME
+// 7 8 9 10 11 12 13
+  if ( !_CHEATCMP("EMEVOL") ){
+	  CPedType::RemoveThreat(7,1);
+	  CPedType::RemoveThreat(8,1);
+	  CPedType::RemoveThreat(12,1);
+	  CHud::SetHelpMessage(TheText.Get("CHEAT1"), true);
+	  }
+	  // GUNNER
+	  if ( !_CHEATCMP("RENNUG") )
+			bFreezeAmmoCheat = !bFreezeAmmoCheat;
 	// "NOPOLICE"
 if ( !_CHEATCMP("ECILOPON") )
 		WantedLevelDownCheat();

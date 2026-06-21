@@ -6,7 +6,8 @@
 |MOREPOLICEPLEASE|MOREPOLICE|add 2 wanted level|
 ||IAMGOD|immutable player & his vehicle|
 ||INFERNUS|spawn infernus|
-||LAWYER|set max wanted to zero|
+||LAWYER|set max wanted to zero & freeze it|
+||GUNNER|freeze ammo|
 
 ## TO-DO
 - [x] Change debug menu key from <CTRL + M> to ~
